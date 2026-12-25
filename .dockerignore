@@ -1,0 +1,5 @@
+data/
+*.db
+/tmp
+.git
+tmdb-src

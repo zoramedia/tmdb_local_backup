@@ -1,0 +1,24 @@
+api_base: "https://nn4k.qzz.io"
+api_key: "YOUR_TMDB_API_KEY"
+image_proxy_template: "https://wsrv.nl/?url=https://image.tmdb.org/t/p/{size}{path}"
+
+db_path: "/app/data/tmdb.db"
+listen_addr: ":8080"
+
+language: "zh-CN"
+fallback_language: "en-US"
+
+# Web 管理界面登录凭据（匿名 /3/* API 与 /t/p/* 图片不受影响）
+auth:
+  username: "admin"
+  password: "change_me"
+  session_secret: ""   # 留空则每次重启随机生成（会使已登录会话失效）
+
+crawler:
+  concurrency: 8          # 并发 worker 数
+  min_interval_ms: 60     # 每请求最小间隔(软限流)
+  max_retries: 5          # 429/5xx 最大重试
+  backoff_base_ms: 1000   # 退避基准(指数增长)
+  min_popularity: 0       # popularity 阈值，0=全量；设 5 可大幅缩小库
+  fetch_persons: true     # 是否顺带抓取 credits 关联的人物
+  export_dir: "/app/data/exports"

@@ -1,5 +1,6 @@
 services:
   tmdb-backup:
+    build: .
     image: tmdb-backup:latest
     container_name: tmdb-backup
     restart: unless-stopped
@@ -9,5 +10,12 @@ services:
       - ./data:/app/data
       - ./config.yaml:/app/config.yaml:ro
     environment:
+      # 可用环境变量覆盖配置（优先级高于 config.yaml）
       - TZ=Asia/Shanghai
-    command: ["-mode", "serve", "-auto-crawl=false"]
+      # - TMDB_API_KEY=YOUR_TMDB_API_KEY
+      # - TMDB_AUTH_USER=admin
+      # - TMDB_AUTH_PASS=change_me
+      # - TMDB_SESSION_SECRET=your-random-secret
+    # serve 常驻；auto-crawl=true 启动即续爬全量；daily-update=24 每天增量更新一次
+    # （全量爬取未完成时，定时增量会自动跳过，等全量完成后生效）
+    command: ["-mode", "serve", "-auto-crawl=true", "-kinds", "movie,tv", "-daily-update=24"]
